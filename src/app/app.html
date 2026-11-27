@@ -1,0 +1,173 @@
+<div
+  class="wrapper"
+  [class.sidebar-collapse]="sidebarCollapsed()"
+  [class.sidebar-open]="sidebarOpen()"
+>
+  <nav class="main-header navbar navbar-expand navbar-white navbar-light">
+    <ul class="navbar-nav">
+      <li class="nav-item">
+        <button
+          class="nav-link border-0 bg-transparent"
+          type="button"
+          aria-label="Toggle sidebar"
+          (click)="toggleSidebar()"
+        >
+          <i class="fas fa-bars" aria-hidden="true"></i>
+        </button>
+      </li>
+      <li class="nav-item d-none d-sm-inline-block">
+        <a class="nav-link" routerLink="/">Beranda</a>
+      </li>
+    </ul>
+
+    <ul class="navbar-nav ml-auto align-items-center">
+      <li class="nav-item mr-2 d-none d-md-block">
+        <span class="text-muted small">{{ today }}</span>
+      </li>
+      <li class="nav-item">
+        <button
+          class="nav-link border-0 bg-transparent position-relative"
+          type="button"
+          aria-label="Notifikasi"
+          title="Notifikasi"
+        >
+          <i class="far fa-bell" aria-hidden="true"></i>
+          <span class="navbar-badge badge badge-warning">3</span>
+        </button>
+      </li>
+      <li class="nav-item dropdown user-menu">
+        <a class="nav-link d-flex align-items-center" routerLink="/pengaturan">
+          <span class="user-avatar">A</span>
+          <span class="d-none d-md-inline ml-2">Administrator</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <aside class="main-sidebar sidebar-dark-primary elevation-4">
+    <a class="brand-link" routerLink="/">
+      <span class="brand-mark"><i class="fas fa-layer-group" aria-hidden="true"></i></span>
+      <span class="brand-text font-weight-light"
+        >Panel<span class="brand-highlight">Kita</span></span
+      >
+    </a>
+
+    <div class="sidebar">
+      <div class="user-panel mt-3 pb-3 mb-3 d-flex align-items-center">
+        <div class="user-avatar user-avatar-sidebar">A</div>
+        <div class="info">
+          <a class="d-block" routerLink="/pengaturan">Administrator</a>
+          <span class="user-status"><i class="fas fa-circle" aria-hidden="true"></i> Online</span>
+        </div>
+      </div>
+
+      <nav class="mt-2" aria-label="Menu utama">
+        <ul class="nav nav-pills nav-sidebar flex-column" role="menu">
+          <li class="nav-header">MENU UTAMA</li>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              routerLink="/"
+              routerLinkActive="active"
+              [routerLinkActiveOptions]="{ exact: true }"
+              (click)="closeMobileSidebar()"
+            >
+              <i class="nav-icon fas fa-th-large" aria-hidden="true"></i>
+              <p>Dashboard</p>
+            </a>
+          </li>
+
+          <li class="nav-header">MANAJEMEN DATA</li>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              routerLink="/master/pengguna"
+              routerLinkActive="active"
+              (click)="closeMobileSidebar()"
+            >
+              <i class="nav-icon fas fa-users" aria-hidden="true"></i>
+              <p>Data Pengguna</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              routerLink="/master/produk"
+              routerLinkActive="active"
+              (click)="closeMobileSidebar()"
+            >
+              <i class="nav-icon fas fa-box-open" aria-hidden="true"></i>
+              <p>Data Produk</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              routerLink="/master/kategori"
+              routerLinkActive="active"
+              (click)="closeMobileSidebar()"
+            >
+              <i class="nav-icon fas fa-tags" aria-hidden="true"></i>
+              <p>Kategori</p>
+            </a>
+          </li>
+
+          <li class="nav-header">OPERASIONAL</li>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              routerLink="/transaksi"
+              routerLinkActive="active"
+              (click)="closeMobileSidebar()"
+            >
+              <i class="nav-icon fas fa-receipt" aria-hidden="true"></i>
+              <p>Transaksi</p>
+              <span class="badge badge-info right">4</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              routerLink="/laporan"
+              routerLinkActive="active"
+              (click)="closeMobileSidebar()"
+            >
+              <i class="nav-icon fas fa-chart-bar" aria-hidden="true"></i>
+              <p>Laporan</p>
+            </a>
+          </li>
+
+          <li class="nav-header">PREFERENSI</li>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              routerLink="/pengaturan"
+              routerLinkActive="active"
+              (click)="closeMobileSidebar()"
+            >
+              <i class="nav-icon fas fa-cog" aria-hidden="true"></i>
+              <p>Pengaturan</p>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span>AdminLTE 3.2</span>
+        <span class="version-pill">Angular 21</span>
+      </div>
+    </div>
+  </aside>
+
+  <div class="content-wrapper">
+    <router-outlet></router-outlet>
+  </div>
+
+  <footer class="main-footer">
+    <strong>PanelKita</strong>
+    <span class="footer-divider">•</span>
+    Template AdminLTE dengan Angular 21
+    <span class="float-right d-none d-sm-inline">Versi 1.0.0</span>
+  </footer>
+  <div class="sidebar-backdrop" (click)="closeMobileSidebar()"></div>
+</div>
